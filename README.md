@@ -8,6 +8,16 @@
 - **家具**　从家具库挑选家具，或自己绘制并命名。可以自由移动、旋转，也能直接输入尺寸。
 - **3D 布局**　旋转视角，查看单层或多层的布局，直接拖动家具调整位置。
 
+## 两居室示例
+
+**平面图**
+
+![两居室平面图，标注了房间尺寸、面积和家具位置](docs/two-bedroom-plan.webp)
+
+**3D 布局**
+
+![同一套两居室的 3D 布局，从斜上方查看各个房间的家具摆放](docs/two-bedroom-3d.webp)
+
 ## 使用教程
 
 1. 下载 [nuojia.html](https://github.com/wwwwawu/nuojia/raw/refs/heads/main/nuojia.html)，用 Edge 或 Chrome 打开，即可离线使用。
