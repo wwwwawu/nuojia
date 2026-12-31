@@ -1,0 +1,22 @@
+# Local notes, settings and private exports
+/GITHUB.md
+/*.json
+/*.png
+/*.zip
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary build products
+node_modules/
+__pycache__/
+*.log
+/build/*.raw
+/build/*.exe
+/build/render
+/build/models.txt
+/build/contact.png

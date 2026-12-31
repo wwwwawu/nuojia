@@ -1,0 +1,8 @@
+const fs=require('node:fs')
+const read=file=>fs.readFileSync(file,'utf8')
+const standalone=read('index.html')
+ .replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+read('style.css')+'\n</style>')
+ .replaceAll('assets/logo.svg','data:image/svg+xml;base64,'+fs.readFileSync('assets/logo.svg').toString('base64'))
+ .replace(/<script src="([\w.-]+)"><\/script>/g,(_,name)=>'<script>\n'+read(name)+'\n</script>')
+if(standalone.includes('<script src')||standalone.includes('href="assets/'))throw new Error('missing resource')
+fs.writeFileSync('nuojia.html',standalone)

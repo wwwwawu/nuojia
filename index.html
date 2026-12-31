@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf8">
+<title>挪家 · 家具布局工具</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/logo.svg" alt=""><b>挪家</b></div>
+  <i class="divider"></i>
+  <button id="project" data-act="project" class="textbtn"><strong id="project-name"></strong><i data-icon="down"></i></button>
+  <span class="save-note" id="save"></span>
+  <div class="switch modes">
+    <button data-act="plan" class="on"><i data-icon="plan"></i>平面图</button>
+    <button data-act="three"><i data-icon="cube"></i>3D 布局</button>
+  </div>
+  <div class="actions">
+    <button class="iconbtn" title="使用帮助与快捷键" data-act="help"><i data-icon="help"></i></button>
+    <i class="divider"></i>
+    <button class="textbtn compare" data-act="compare" title="方案对比"><i data-icon="compare"></i><span>方案对比</span></button>
+    <button class="primary" data-act="export" title="导出方案"><i data-icon="export"></i><span>导出</span><i data-icon="down"></i></button>
+  </div>
+</header>
+<main>
+  <aside id="sidebar">
+   <div class="tabs">
+    <button class="on" data-act="library"><i data-icon="sofa"></i>家具库</button>
+    <button data-act="placed">已摆放<span id="count"></span></button>
+   </div>
+   <div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索家具" aria-label="搜索家具"><kbd>/</kbd></div>
+   <div id="categories"></div>
+   <div id="inventory"></div>
+   <div class="sidebar-end"><button class="linebtn" data-act="sketch" title="绘制家具轮廓"><i data-icon="edit"></i>绘制形状</button><button data-act="custom" class="linebtn"><i data-icon="plus"></i>自定义家具</button></div>
+  </aside>
+  <section id="scene-panel" hidden aria-label="3D 户型属性"></section>
+  <section id="workspace" aria-label="家具布局工作区">
+    <canvas id="canvas" tabindex="0" aria-label="户型平面图，拖动家具调整布局"></canvas>
+    <canvas id="view3d" hidden aria-label="三维布局，拖动空白处旋转，按住空格拖动平移"></canvas>
+    <button class="floating mobile-toggle" data-act="mobile" title="家具"><i data-icon="sofa"></i></button>
+    <div class="scene-bar floating" hidden></div>
+    <div class="scene-hint" hidden></div>
+    <button class="house-state" data-act="house"><i data-icon="lock"></i><span>户型已锁定</span></button>
+    <button class="levels floating" data-act="levels" title="楼层管理"><i data-icon="layers"></i><span id="level-name"></span><i data-icon="down"></i></button>
+    <div class="floating toolbar">
+      <button data-act="select" title="选择家具 (V)" class="on"><i data-icon="pointer"></i></button>
+      <button data-act="box" title="框选家具 (B)"><i data-icon="boxSelect"></i></button>
+      <button data-act="measure" title="测距 (M)"><i data-icon="ruler"></i></button>
+      <i class="divider"></i>
+      <button data-act="undo" title="撤销 (Ctrl+Z)" disabled><i data-icon="undo"></i></button>
+      <button data-act="redo" title="重做 (Ctrl+Shift+Z)" disabled><i data-icon="redo"></i></button>
+      <i class="divider"></i>
+      <button data-act="snap" title="智能吸附 (S)" class="active"><i data-icon="magnet"></i></button>
+      <button data-act="layers" title="显示设置"><i data-icon="layers"></i></button>
+    </div>
+    <div class="floating plan-picker">
+      <button data-act="schemes"><i data-icon="stack"></i><span id="scheme-name"></span><i data-icon="down"></i></button>
+      <i class="divider"></i><button title="复制为新方案" data-act="add-plan"><i data-icon="plus"></i></button>
+    </div>
+    <button id="checks" data-act="checks"></button>
+    <div class="floating zoom">
+      <button title="缩小" data-act="minus"><i data-icon="minus"></i></button>
+      <button title="重置缩放" data-act="reset" id="zoom">100%</button>
+      <button title="放大" data-act="plus"><i data-icon="plus"></i></button>
+      <i class="divider"></i>
+      <button title="适应窗口 (F)" data-act="fit"><i data-icon="fit"></i></button>
+      <button title="全屏" data-act="fullscreen"><i data-icon="expand"></i></button>
+    </div>
+    <div class="floating selection" hidden></div>
+    <div class="hint" hidden></div>
+  </section>
+</main>
+<section id="empty-projects" hidden aria-labelledby="empty-title">
+  <div>
+    <i data-icon="home"></i>
+    <h1 id="empty-title">还没有项目</h1>
+    <p>新建一个户型，或导入之前保存的 JSON 文件。</p>
+    <div class="start-actions">
+      <button class="primary" data-act="new"><i data-icon="plus"></i>新建户型</button>
+      <button class="linebtn" data-act="import"><i data-icon="open"></i>导入方案文件</button>
+    </div>
+    <button class="open-trash" data-act="trash"><i data-icon="delete"></i>回收站<span class="trash-count"></span></button>
+    <div class="start-examples">打开示例<button data-act="demo">两居室</button><button data-act="villa">小楼与庭院</button></div>
+  </div>
+</section>
+<div class="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<dialog id="purge-dialog" class="confirm-delete" aria-labelledby="purge-title" aria-describedby="purge-warning">
+  <form>
+    <div class="dialog-title"><h2 id="purge-title">永久删除项目？</h2></div>
+    <div class="dialog-body">
+      <p class="danger" id="purge-warning"></p>
+      <ul class="purge-items"></ul>
+      <div class="error" role="alert"></div>
+    </div>
+    <div class="dialog-end">
+      <button type="button" class="linebtn" autofocus>取消</button>
+      <button type="submit" class="primary">确认永久删除</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" accept=".json" hidden id="file">
+<script src="models.js"></script>
+<script src="geometry.js"></script><script src="rooms.js"></script><script src="guides.js"></script><script src="stairs.js"></script><script src="plan.js"></script><script src="selection.js"></script>
+<script src="icons.js"></script>
+<script src="images.js"></script><script src="draw.js"></script>
+<script src="projection.js"></script><script src="spatial.js"></script><script src="scene-editor.js"></script>
+<script src="designer.js"></script><script src="app.js"></script>
+</body>
+</html>
